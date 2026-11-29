@@ -12,8 +12,15 @@ Personal study notes and implementation progress. For the full learning review a
 - [x] Section 2.6: implement encoding, decoding, and iterable encoding; 23 provided functional tests passed. Two memory tests skipped on macOS; arbitrary streaming boundaries remain unverified.
 - [x] Section 2.7: run small TinyStories-tokenizer compression experiments on both samples and measure throughput.
 - [ ] Encode training and validation data into `uint16` arrays for later model training.
-- [x] Complete the Section 3 Transformer implementation and resource accounting.
+- [x] Complete the Section 3 Transformer implementation and resource-accounting analysis; study notes are consolidated in `ASSIGNMENT_1_NOTES.md`.
+- [ ] Complete the standalone SiLU test adapter: `test_silu_matches_pytorch` currently raises `NotImplementedError`. SwiGLU implements SiLU and its test passes.
 - [ ] OpenWebText BPE experiment (deferred for now).
+
+## Section 3: Transformer
+
+Implemented Linear, Embedding, RMSNorm, SwiGLU, RoPE, softmax, scaled dot-product and causal multi-head attention, pre-norm Transformer blocks, and the Transformer language model. The model returns logits. Resource-accounting calculations and key concepts are in the consolidated notes.
+
+The latest `uv run pytest tests/test_model.py -q` run passed 12 tests, including the Transformer block and full model tests, with one failure: the separate SiLU test adapter is not implemented. Section 2's deferred OpenWebText and data preparation work remains open.
 
 ## TinyStories experiment
 
