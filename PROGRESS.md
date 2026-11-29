@@ -1,6 +1,6 @@
 # CS336 Assignment 1: Progress
 
-Personal study notes and implementation progress. For the full learning review and step-by-step optimization history, see [BPE_REVIEW.md](BPE_REVIEW.md). Based on the [Stanford CS336 assignment1-basics repository](https://github.com/stanford-cs336/assignment1-basics). See the original [README](README.md) and [handout](cs336_assignment1_basics.pdf) for setup and requirements.
+Personal study notes and implementation progress. For the full learning review and step-by-step optimization history, see [ASSIGNMENT_1_NOTES.md](ASSIGNMENT_1_NOTES.md). Based on the [Stanford CS336 assignment1-basics repository](https://github.com/stanford-cs336/assignment1-basics). See the original [README](README.md) and [handout](cs336_assignment1_basics.pdf) for setup and requirements.
 
 ## Progress
 
@@ -12,7 +12,7 @@ Personal study notes and implementation progress. For the full learning review a
 - [x] Section 2.6: implement encoding, decoding, and iterable encoding; 23 provided functional tests passed. Two memory tests skipped on macOS; arbitrary streaming boundaries remain unverified.
 - [x] Section 2.7: run small TinyStories-tokenizer compression experiments on both samples and measure throughput.
 - [ ] Encode training and validation data into `uint16` arrays for later model training.
-- [ ] Finish the relevant lecture, then start Section 3.
+- [x] Complete the Section 3 Transformer implementation and resource accounting.
 - [ ] OpenWebText BPE experiment (deferred for now).
 
 ## TinyStories experiment
@@ -73,7 +73,7 @@ The corrected TinyStories tokenizer produced 4.10 bytes/token on 10 TinyStories 
 | Cache pre-token merge results | Continuous ~20 MB TinyStories | 14.44 s → 2.87 s; process peaks 1,039.7 → 680.5 MiB, single runs |
 | Parallel pre-tokenization with cache | Same ~20 MB TinyStories | 1 process 6.86 MB/s; 8 processes 11.51 MB/s; 16 processes 11.96 MB/s, identical output hashes |
 
-Memory readings for the cache experiment are whole-process peaks, and worker memory for the parallel encoder was not measured. See [BPE_REVIEW.md](BPE_REVIEW.md) for the reasoning, profiles, caveats, and the full trainer optimization history.
+Memory readings for the cache experiment are whole-process peaks, and worker memory for the parallel encoder was not measured. See [ASSIGNMENT_1_NOTES.md](ASSIGNMENT_1_NOTES.md) for the reasoning, profiles, caveats, and the full trainer optimization history.
 
 - `cs336_basics/tokenizer.py`: encoder, decoder, iterable interface, caching, and optional parallel pre-tokenization.
 - Run `uv run pytest tests/test_tokenizer.py -q` for the supplied tokenizer tests.
